@@ -602,9 +602,9 @@ mod tests {
             let x = index % 640;
             let y = index / 640;
             [
-                u8::try_from((x * 3 + y * 5) % 256).map_or(0, |value| value),
-                u8::try_from((x * 7 + y * 2) % 256).map_or(0, |value| value),
-                u8::try_from((x + y * 11) % 256).map_or(0, |value| value),
+                u8::try_from((x * 3 + y * 5) % 256).unwrap_or(0),
+                u8::try_from((x * 7 + y * 2) % 256).unwrap_or(0),
+                u8::try_from((x + y * 11) % 256).unwrap_or(0),
             ]
         }));
         bytes

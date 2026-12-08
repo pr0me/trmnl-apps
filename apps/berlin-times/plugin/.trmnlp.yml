@@ -3,6 +3,8 @@ watch:
   - .trmnlp.yml
   - src
 time_zone: Europe/Berlin
+ignored_lint_rules:
+  - author_contact_method
 custom_fields:
   public_base_url: https://example.com/trmnl-apps/
 variables:
