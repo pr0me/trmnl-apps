@@ -1933,7 +1933,7 @@ mod tests {
                 .is_some_and(|prompt| prompt.contains("Prefer 3 distinct sources when available"))
         );
         assert_eq!(body["contents"]["summary"]["query"], SUMMARY_PROMPT);
-        assert_eq!(body["startPublishedDate"], "2026-08-04T15:00:00.000Z");
+        assert_eq!(body["startPublishedDate"], "2026-08-04T14:00:00.000Z");
         assert_eq!(body["endPublishedDate"], "2026-08-05T04:44:59.999Z");
         assert_eq!(body["outputSchema"]["type"], "object");
         assert_eq!(
@@ -2958,7 +2958,7 @@ mod tests {
             .collect::<std::result::Result<Vec<_>, _>>()?;
         assert_eq!(
             bodies.first().map(|body| &body["startPublishedDate"]),
-            Some(&json!("2026-08-04T15:00:00.000Z"))
+            Some(&json!("2026-08-04T14:00:00.000Z"))
         );
         assert_eq!(
             bodies.get(1).map(|body| &body["startPublishedDate"]),
@@ -2970,7 +2970,7 @@ mod tests {
         );
         assert_eq!(
             bodies.get(3).map(|body| &body["endPublishedDate"]),
-            Some(&json!("2026-08-04T14:59:59.999Z"))
+            Some(&json!("2026-08-04T13:59:59.999Z"))
         );
         assert_eq!(
             bodies.get(3).map(|body| &body["includeDomains"]),

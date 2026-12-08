@@ -1,6 +1,19 @@
 name: Publish The Berlin Times edition
 
 on:
+  schedule:
+    - cron: "13 5 * * *"
+      timezone: "Europe/Berlin"
+    - cron: "41 5 * * *"
+      timezone: "Europe/Berlin"
+    - cron: "7 6 * * *"
+      timezone: "Europe/Berlin"
+    - cron: "4 16 * * *"
+      timezone: "Europe/Berlin"
+    - cron: "21 16 * * *"
+      timezone: "Europe/Berlin"
+    - cron: "38 16 * * *"
+      timezone: "Europe/Berlin"
   workflow_dispatch:
     inputs:
       edition_slot:
@@ -33,6 +46,15 @@ jobs:
             exit 1
           fi
 
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+            read -r berlin_date berlin_hour < <(TZ=Europe/Berlin date '+%F %H')
+            if (( 10#$berlin_hour < 16 )); then
+              EDITION_SLOT="$berlin_date-morning"
+            else
+              EDITION_SLOT="$berlin_date-evening"
+            fi
+          fi
+
           if [[ -z "$EDITION_SLOT" ]]; then
             echo "publish=true" >> "$GITHUB_OUTPUT"
             exit 0
@@ -42,6 +64,7 @@ jobs:
             echo "invalid edition slot: $EDITION_SLOT" >&2
             exit 1
           fi
+          echo "slot=$EDITION_SLOT" >> "$GITHUB_OUTPUT"
 
           current_edition="$(mktemp)"
           trap 'rm -f "$current_edition"' EXIT
@@ -92,9 +115,9 @@ jobs:
           --public-base-url "$PUBLIC_BASE_URL"
 
       - name: Verify generated edition slot
-        if: steps.edition-slot.outputs.publish == 'true' && inputs.edition_slot != ''
+        if: steps.edition-slot.outputs.publish == 'true' && steps.edition-slot.outputs.slot != ''
         env:
-          EDITION_SLOT: ${{ inputs.edition_slot }}
+          EDITION_SLOT: ${{ steps.edition-slot.outputs.slot }}
         run: |
           generated_at="$(jq --exit-status --raw-output '.generated_at' _site/edition.json)"
           edition_name="$(jq --exit-status --raw-output '.edition_name' _site/edition.json)"
